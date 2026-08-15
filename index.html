@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Motaz Abu Amara" />
+  <meta name="description" content="Digital Forensics & Incident Response Tools Guide - Authored by Motaz Abu Amara" />
+  <title>Digital Forensics Tools Hub | Motaz Abu Amara</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+
+  <div class="max-w-5xl mx-auto px-4 py-8 w-full">
+    <!-- Header -->
+    <header class="text-center my-6">
+      <div class="inline-flex items-center gap-2 bg-sky-500/10 border border-sky-500/30 text-sky-400 px-4 py-1.5 rounded-full text-xs font-semibold mb-4">
+        🛡️ Developed & Curated by: Motaz Abu Amara
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-indigo-400 mb-3">
+        Digital Forensics Tools Hub
+      </h1>
+      <p class="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
+        A practical, structured guide to essential DFIR tools for memory, disk, network, and artifact investigations.
+      </p>
+
+      <!-- Search Bar -->
+      <div class="mt-6 max-w-md mx-auto">
+        <input
+          type="text"
+          id="searchInput"
+          onkeyup="filterTools()"
+          placeholder="Search tools, categories, or keywords (e.g., RAM, Autopsy, PCAP)..."
+          class="w-full px-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-sm focus:outline-none focus:border-sky-400 transition"
+        />
+      </div>
+    </header>
+
+    <!-- Tools Grid -->
+    <main id="toolsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+      
+      <!-- Tool 1: Volatility 3 -->
+      <div class="tool-card bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between hover:border-sky-500/50 transition">
+        <div>
+          <span class="text-xs bg-sky-950 text-sky-400 border border-sky-800/60 px-2.5 py-1 rounded-md font-medium">Memory Forensics</span>
+          <h2 class="text-lg font-bold mt-3 text-white">Volatility 3</h2>
+          <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Industry-standard memory extraction and analysis framework to detect rogue processes, injections, and active sockets.</p>
+        </div>
+        <div class="mt-4">
+          <code class="block bg-slate-950 p-2.5 rounded-lg text-xs text-emerald-400 font-mono overflow-x-auto">python3 vol.py -f mem.raw windows.pslist</code>
+        </div>
+      </div>
+
+      <!-- Tool 2: Autopsy -->
+      <div class="tool-card bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between hover:border-sky-500/50 transition">
+        <div>
+          <span class="text-xs bg-purple-950 text-purple-400 border border-purple-800/60 px-2.5 py-1 rounded-md font-medium">Disk Forensics</span>
+          <h2 class="text-lg font-bold mt-3 text-white">Autopsy</h2>
+          <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Comprehensive graphical interface for digital forensics investigations, deleted file recovery, and browser history analysis.</p>
+        </div>
+        <div class="mt-4">
+          <code class="block bg-slate-950 p-2.5 rounded-lg text-xs text-emerald-400 font-mono overflow-x-auto">GUI Platform / Sleuth Kit Backend</code>
+        </div>
+      </div>
+
+      <!-- Tool 3: FTK Imager -->
+      <div class="tool-card bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between hover:border-sky-500/50 transition">
+        <div>
+          <span class="text-xs bg-amber-950 text-amber-400 border border-amber-800/60 px-2.5 py-1 rounded-md font-medium">Acquisition & Triage</span>
+          <h2 class="text-lg font-bold mt-3 text-white">FTK Imager</h2>
+          <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Forensic imaging preview and creation utility for byte-for-byte evidence acquisition (E01, RAW) and hash verification.</p>
+        </div>
+        <div class="mt-4">
+          <code class="block bg-slate-950 p-2.5 rounded-lg text-xs text-emerald-400 font-mono overflow-x-auto">GUI / CLI Imaging (E01, DD, SMART)</code>
+        </div>
+      </div>
+
+      <!-- Tool 4: Wireshark -->
+      <div class="tool-card bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between hover:border-sky-500/50 transition">
+        <div>
+          <span class="text-xs bg-rose-950 text-rose-400 border border-rose-800/60 px-2.5 py-1 rounded-md font-medium">Network Forensics</span>
+          <h2 class="text-lg font-bold mt-3 text-white">Wireshark</h2>
+          <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Packet analyzer used for network troubleshooting, communication decoding, malware payload extraction, and PCAP inspection.</p>
+        </div>
+        <div class="mt-4">
+          <code class="block bg-slate-950 p-2.5 rounded-lg text-xs text-emerald-400 font-mono overflow-x-auto">wireshark capture.pcap</code>
+        </div>
+      </div>
+
+      <!-- Tool 5: KAPE -->
+      <div class="tool-card bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between hover:border-sky-500/50 transition">
+        <div>
+          <span class="text-xs bg-indigo-950 text-indigo-400 border border-indigo-800/60 px-2.5 py-1 rounded-md font-medium">Artifact Triage</span>
+          <h2 class="text-lg font-bold mt-3 text-white">KAPE</h2>
+          <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">High-speed target parsing and triage acquisition tool designed specifically for critical Windows forensic artifacts.</p>
+        </div>
+        <div class="mt-4">
+          <code class="block bg-slate-950 p-2.5 rounded-lg text-xs text-emerald-400 font-mono overflow-x-auto">kape.exe --tsource C: --tdest D:\Triage</code>
+        </div>
+      </div>
+
+      <!-- Tool 6: ExifTool -->
+      <div class="tool-card bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col justify-between hover:border-sky-500/50 transition">
+        <div>
+          <span class="text-xs bg-teal-950 text-teal-400 border border-teal-800/60 px-2.5 py-1 rounded-md font-medium">Metadata & OSINT</span>
+          <h2 class="text-lg font-bold mt-3 text-white">ExifTool</h2>
+          <p class="text-slate-400 text-xs mt-1.5 leading-relaxed">Command-line tool for reading, writing, and extracting metadata across images, videos, PDFs, and document files.</p>
+        </div>
+        <div class="mt-4">
+          <code class="block bg-slate-950 p-2.5 rounded-lg text-xs text-emerald-400 font-mono overflow-x-auto">exiftool evidence_image.jpg</code>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 py-6 border-t border-slate-800 bg-slate-950 text-center text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto px-4 space-y-2">
+      <p>© 2026 All Rights Reserved — Developed and Curated by <strong class="text-slate-300">Motaz Abu Amara</strong></p>
+      <div class="flex justify-center items-center gap-3 text-slate-400">
+        <a href="https://www.linkedin.com/in/moutaz-abu-amara-75a631261" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition">
+          LinkedIn: Motaz Abu Amara
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Filter Script -->
+  <script>
+    function filterTools() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.getElementsByClassName('tool-card');
+      for (let i = 0; i < cards.length; i++) {
+        const text = cards[i].innerText.toLowerCase();
+        cards[i].style.display = text.includes(input) ? '' : 'none';
+      }
+    }
+  </script>
+</body>
+</html>
